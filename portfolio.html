@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Joshua Tagay | Portfolio - Vertical Arrows Beside Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #eef2f5;
+            color: #1a2c3e;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        /* Tab Bar */
+        .tab-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #0a2540;
+            border-bottom: 1px solid #1e3a5f;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 18px 28px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #cbdbe6;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .tab-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+            border-bottom-color: #5b9bd5;
+            background: rgba(91, 155, 213, 0.08);
+        }
+
+        /* Main Content */
+        .content-panels {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 24px;
+        }
+
+        .panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-inner {
+            padding: 48px 40px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-section h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #0a2540;
+            margin-bottom: 1rem;
+        }
+
+        .hero-section h1 span {
+            color: #2c7ab1;
+        }
+
+        .hero-section .tagline {
+            font-size: 1.2rem;
+            color: #4a627a;
+            margin-bottom: 2rem;
+            border-top: 1px solid #e2edf2;
+            border-bottom: 1px solid #e2edf2;
+            display: inline-block;
+            padding: 0.5rem 0;
+        }
+
+        .hero-description {
+            color: #2d4a6e;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 2rem 0;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 3px solid #5b9bd5;
+            text-align: left;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2c7ab1;
+            color: white;
+            padding: 12px 28px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: #1e5a7d;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0a2540;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2edf2;
+        }
+
+        /* About */
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+
+        .about-text p {
+            margin-bottom: 1.2rem;
+        }
+
+        .about-highlight {
+            background: #f4f9fe;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 3px solid #5b9bd5;
+        }
+
+        /* ========== NEW LAYOUT: Arrows Beside Project Card ========== */
+        .wheel-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            align-items: stretch;
+            margin-top: 24px;
+        }
+
+        /* LEFT SECTION: Project Card + Arrows (side by side) */
+        .wheel-display {
+            flex: 1.5;
+            min-width: 420px;
+            background: #fbfefd;
+            border-radius: 48px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2edf2;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        /* Vertical Arrows Stack (beside the card) */
+        .vertical-arrows-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #f8fafd;
+            padding: 16px 12px;
+            border-radius: 70px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2edf2;
+        }
+
+        .nav-arrow-vertical {
+            background: #ffffff;
+            border: 1px solid #cbdde9;
+            width: 56px;
+            height: 56px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c7ab1;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .nav-arrow-vertical:hover {
+            background: #2c7ab1;
+            color: white;
+            border-color: #2c7ab1;
+            transform: scale(1.06);
+        }
+
+        .nav-arrow-vertical:active {
+            transform: scale(0.94);
+        }
+
+        /* Single Card Container */
+        .single-card-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .wheel-card-single {
+            width: 100%;
+            max-width: 380px;
+            background: linear-gradient(135deg, #ffffff, #fefefe);
+            border-radius: 48px;
+            padding: 36px 28px;
+            text-align: center;
+            border: 1px solid rgba(91, 155, 213, 0.35);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+            transition: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            animation: cardGlow 0.5s ease-out;
+        }
+
+        @keyframes cardGlow {
+            0% { opacity: 0; transform: scale(0.92) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .wheel-badge {
+            display: inline-block;
+            background: #eef2f8;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1e5a7d;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .wheel-card-single h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2540;
+            margin-bottom: 14px;
+        }
+
+        .wheel-card-single .short-desc {
+            font-size: 0.95rem;
+            color: #4f6f8f;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .action-chips {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 28px 0 16px;
+        }
+
+        .demo-chip {
+            background: #f1f6fc;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c7ab1;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #d0e2ef;
+        }
+
+        .demo-chip:hover {
+            background: #2c7ab1;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .card-footer-note {
+            font-size: 0.7rem;
+            color: #8aa9c4;
+            margin-top: 20px;
+            border-top: 1px solid #ecf3f8;
+            padding-top: 18px;
+        }
+
+        /* RIGHT SECTION: Details Panel */
+        .details-panel {
+            flex: 1.2;
+            min-width: 300px;
+            background: #ffffff;
+            border-radius: 36px;
+            padding: 36px 32px;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            border-left: 5px solid #2c7ab1;
+            padding-left: 22px;
+        }
+
+        .detail-icon {
+            font-size: 2.4rem;
+        }
+
+        .detail-header h2 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0a2540;
+        }
+
+        .detail-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #2c495e;
+            margin: 20px 0;
+        }
+
+        .tech-badge {
+            background: #f4fafe;
+            padding: 18px 22px;
+            border-radius: 24px;
+            margin: 18px 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e5a7d;
+        }
+
+        .detail-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .detail-btn {
+            background: white;
+            border: 1px solid #cbdde9;
+            padding: 10px 26px;
+            border-radius: 44px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2c7ab1;
+            transition: 0.2s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-btn:hover {
+            background: #2c7ab1;
+            color: white;
+            border-color: #2c7ab1;
+        }
+
+        .project-counter {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #5e7e9e;
+            background: #f8fbfe;
+            padding: 6px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+        }
+
+        .wheel-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: #7f9ab5;
+        }
+
+        /* other panels */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            margin: 24px 0 16px;
+        }
+        .contact-card {
+            background: #fafdff;
+            border: 1px solid #e2edf2;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        .contact-card h3 { font-size: 1.2rem; font-weight: 600; color: #0a2540; margin-bottom: 12px; }
+        .contact-link { color: #2c7ab1; text-decoration: none; font-weight: 500; }
+        .contact-note { background: #f4f9fe; border-radius: 10px; padding: 20px; text-align: center; margin-top: 28px; border: 1px solid #e0eff9; }
+        .pc-building-container { animation: slideUp 0.5s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px);} to { opacity: 1; transform: translateY(0);} }
+        .back-button { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 1px solid #cbdde9; padding: 8px 20px; border-radius: 40px; font-size: 0.85rem; font-weight: 500; color: #2c7ab1; cursor: pointer; transition: all 0.2s; margin-bottom: 24px; }
+        footer { text-align: center; padding: 28px 24px; border-top: 1px solid #e2e8f0; background: #ffffff; margin-top: 40px; font-size: 0.85rem; }
+
+        @media (max-width: 960px) {
+            .wheel-layout { flex-direction: column; }
+            .details-panel { order: 2; }
+            .wheel-display { order: 1; flex-direction: column; }
+            .vertical-arrows-stack { flex-direction: row; justify-content: center; gap: 30px; order: 1; width: auto; }
+            .single-card-wrapper { order: 2; }
+            .panel-inner { padding: 32px 24px; }
+            .wheel-card-single { max-width: 100%; }
+        }
+        .tagline {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            height: 40px;
+            overflow: hidden;
+            color: #555
+        }
+        .animating-wrapper {
+            display: flex;
+            flex-direction: column;
+            padding-left: 6px;
+            animation: rotateWords 5s infinite ease-in;
+        }
+        .animating-wrapper span {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            color: #1a73e8;
+            font-weight: 600;
+        }
+        @keyframes rotateWords {
+            0%, 25%  { transform: translateY(0);}
+            30%,55%  { transform: translateY(-40px);}
+            60%,85%  { transform: translateY(-80px);}
+            100% { transform:translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="tab-bar">
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="home">Home</button>
+        <button class="tab-btn" data-tab="about">About</button>
+        <button class="tab-btn" data-tab="projects">Projects</button>
+        <button class="tab-btn" data-tab="contact">Contact</button>
+    </div>
+</div>
+
+<div class="content-panels">
+    <!-- HOME PANEL -->
+    <div id="home" class="panel active-panel">
+        <div class="panel-inner">
+            <div class="hero-section">
+                <h1>Joshua <span>Tagay</span></h1>
+                <div class="tagline">
+                    <span height=""></span>
+                    <div class="animating-wrapper">
+                     <span>Cyber Security</span>
+                    <span>DevOps Architecture</span>
+                    <span>Systems Engineering</span>
+                </div>
+                </div>
+                <div class="hero-description">
+                    Crafting functional web applications, interactive game experiences, and high-performance computing solutions. Focused on clean architecture and technical precision.
+                </div>
+                <button class="btn" id="exploreProjectsBtn">View Professional Work</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT PANEL -->
+    <div id="about" class="panel">
+        <div class="panel-inner">
+            <h2 class="section-header">Background</h2>
+            <div class="about-text">
+                <p>Joshua Tagay is a SHS student in the Philippines with a focus on full-stack web development, interactive systems, and hardware engineering. With a methodical approach to problem-solving, I design digital products that balance performance, usability, and maintainability.</p>
+                <div class="about-highlight">
+                    <strong>Core competencies</strong><br>
+                    Web technologies: modern CSS frameworks, responsive architecture.<br>
+                    Game development: Interactive logic, real-time mechanics, engine integration.<br>
+                    PC systems: Component selection, thermal optimization, performance benchmarking.
+                </div>
+                <p>I continuously refine my expertise through deliberate practice and project-based learning. My work reflects attention to detail, from elegant user interfaces to optimized backend logic and hardware configurations.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECTS PANEL: Arrows Beside Card (up above down) -->
+    <div id="projects" class="panel">
+        <div class="panel-inner">
+            <h2 class="section-header">Project Wheel <span style="font-size:0.9rem;"></span></h2>
+            <div class="wheel-layout">
+                <!-- LEFT: Card + Arrows (stacked vertically beside) -->
+                <div class="wheel-display">
+                    <!-- Vertical arrows stack: up above down -->
+                    <div class="vertical-arrows-stack">
+                        <div class="nav-arrow-vertical" id="upArrowBtn" title="Previous Project">↑</div>
+                        <div class="nav-arrow-vertical" id="downArrowBtn" title="Next Project">↓</div>
+                    </div>
+                    <!-- Single project card -->
+                    <div class="single-card-wrapper">
+                        <div class="wheel-card-single" id="dynamicCard">
+                            <!-- JS fills -->
+                        </div>
+                    </div>
+                </div>
+                <!-- RIGHT: Details panel -->
+                <div class="details-panel" id="detailPanel">
+                    <div class="detail-header">
+                        <span class="detail-icon" id="detailIcon">🎮</span>
+                        <h2 id="detailTitle">Game Dev Portfolio</h2>
+                    </div>
+                    <div class="detail-description" id="detailDesc">
+                        Interactive browser-based games demonstrating core mechanics, collision detection, and state management.
+                    </div>
+                    <div class="tech-badge" id="detailTech">
+                        🎮 HTML5 Canvas, JavaScript, Game Loop, Event Handling
+                    </div>
+                    <div class="detail-links" id="detailLinks"></div>
+                    <div style="margin-top: 22px; font-size:0.75rem; color:#7b95b0; border-top:1px solid #ecf3f8; padding-top:18px;">
+                        ⚡ Full source & documentation available upon request
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 28px; flex-wrap: wrap; gap: 12px;">
+                <div class="project-counter" id="projectCounter">Project 1 / 3</div>
+                <div class="wheel-note">⬆ ⬇ Navigate with arrows (up/down) • Click card links to explore</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PC BUILDING DEDICATED PAGE -->
+    <div id="pc-building-page" class="panel">
+        <div class="panel-inner pc-building-container">
+            <button class="back-button" id="backToProjectsBtn">← Back to Projects</button>
+            <div style="text-align:center;">
+                <h2>Participated in PC Build & Repair Work</h2>
+                <p>Intel-based system assembly · Hard disk installation · Power supply unit replacement</p>
+                <div style="max-width:600px; margin:28px auto;">
+                    <img src="compbuild.jpeg" alt="PC Build" style="width:100%; border-radius:28px; border:1px solid #e2edf2; box-shadow:0 8px 18px rgba(0,0,0,0.05);">
+                    <div style="margin-top:28px; background:#f4f9fe; padding:28px; border-radius:28px;">
+                        <h3>Custom Intel Workstation</h3>
+                        <p>Hands-on assembly, HDD installation, PSU replacement & BIOS configuration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PANEL -->
+    <div id="contact" class="panel">
+        <div class="panel-inner">
+            <h2 class="section-header">Connect</h2>
+            <div class="contact-grid">
+                <div class="contact-card"><h3>Email</h3><p><a href="mailto:tagayjoshua4@email.com" class="contact-link">tagayjoshua4@email.com</a></p></div>
+                <div class="contact-card"><h3>Github</h3><p><a href="https://github.com" class="contact-link">tagayjoshua4-pixel</a></p></div>
+                <div class="contact-card"><h3>Telephone</h3><p><a href="tel:+639812831461" class="contact-link">+63 981 283 1461</a></p></div>
+                <div class="contact-card"><h3>Location</h3><p>Philippines</p></div>
+            </div>
+            <div class="contact-note">Professional inquiries only. For project collaborations or technical consultations, please reach out via email.</div>
+        </div>
+    </div>
+</div>
+<footer>© 2026 Joshua Tagay · Professional Portfolio</footer>
+
+<script>
+    // ----- Project Dataset (Single Wheel) -----
+    const projectsData = [
+        {
+            id: 0,
+            name: "Game Dev Portfolio",
+            badge: "🎮 Interactive Games",
+            shortDesc: "Flappy Bird & Snake • Classic arcade action",
+            fullDesc: "Browser-based gaming suite built with vanilla JavaScript and Canvas. Features Flappy Bird style and Snake game with responsive controls, state management, progressive difficulty, collision detection and real-time scoring.",
+            tech: "🎮 HTML5 Canvas, JavaScript ES6, Game Loop, Collision Detection, Event Handling",
+            icon: "🎮",
+            links: [
+                { text: "🎮 Flappy Bird", url: "flappy bird.html", isExternal: false },
+                { text: "🐍 Snake Game", url: "snake.html", isExternal: false }
+            ]
+        },
+        {
+            id: 1,
+            name: "PC Build & Repair",
+            badge: "⚙️ Hardware Engineering",
+            shortDesc: "Intel assembly, HDD, PSU replacement & troubleshooting",
+            fullDesc: "Hands-on PC building and repair: Intel LGA-based motherboard assembly, mechanical hard disk drive installation, power supply unit replacement, cable management, POST testing and thermal verification. Real-world hardware optimization and component-level diagnostics.",
+            tech: "⚙️ Intel Platform, HDD/SATA Configuration, PSU Diagnostics, BIOS Tuning, Thermal Testing",
+            icon: "🖥️",
+            links: [
+                { text: "🔧 View Build Showcase", url: "#pcBuildTrigger", customAction: true }
+            ]
+        },
+        {
+            id: 2,
+            name: "Design Assets",
+            badge: "🎨 Creative & Resume",
+            shortDesc: "Canva Portfolio + Technical Resume Showcase",
+            fullDesc: "Professional design portfolio on Canva showcasing visual identity, academic journey, and technology integration. Includes interactive resume demonstrating design thinking applied to technical storytelling and academic achievements.",
+            tech: "🎨 Canva, Branding, Visual Communication, Technical Writing, Presentation Design",
+            icon: "📐",
+            links: [
+                { text: "✨ View on Canva", url: "https://canva.link/arxvebkdp6cf06w", isExternal: true }
+            ]
+        }
+    ];
+
+    let currentWheelIndex = 0;
+    const totalProjects = projectsData.length;
+
+    const dynamicCard = document.getElementById("dynamicCard");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailTech = document.getElementById("detailTech");
+    const detailLinks = document.getElementById("detailLinks");
+    const detailIcon = document.getElementById("detailIcon");
+    const projectCounterSpan = document.getElementById("projectCounter");
+
+    // Helper for link handling
+    function handleLinkClick(linkObj) {
+        if (linkObj.customAction && linkObj.url === "#pcBuildTrigger") {
+            openPcBuildPage();
+        } else {
+            if (linkObj.url) {
+                if (linkObj.isExternal) {
+                    window.open(linkObj.url, "_blank");
+                } else {
+                    window.location.href = linkObj.url;
+                }
+            }
+        }
+    }
+    
+    function openPcBuildPage() {
+        const allPanels = document.querySelectorAll('.panel');
+        allPanels.forEach(p => p.classList.remove('active-panel'));
+        const pcPanel = document.getElementById('pc-building-page');
+        if (pcPanel) pcPanel.classList.add('active-panel');
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update both card and right panel
+    function updateWheelAndDetails(index) {
+        const project = projectsData[index];
+        if (!project) return;
+        
+        // Animate card refresh
+        const cardElement = document.querySelector(".wheel-card-single");
+        if (cardElement) {
+            cardElement.style.animation = "none";
+            setTimeout(() => { cardElement.style.animation = "cardGlow 0.45s ease-out"; }, 10);
+        }
+        
+        // Left side card content
+        dynamicCard.innerHTML = `
+            <div class="wheel-badge">${project.badge}</div>
+            <h3>${project.name}</h3>
+            <div class="short-desc">${project.shortDesc}</div>
+            <div class="action-chips">
+                ${project.links.map((link, idx) => `<span class="demo-chip" data-link-index="${idx}">${link.text}</span>`).join('')}
+            </div>
+            <div class="card-footer-note">⟳ arrows beside • click any chip →</div>
+        `;
+        
+        // Attach event listeners to chips inside card
+        const chips = dynamicCard.querySelectorAll('.demo-chip');
+        chips.forEach((chip, chipIdx) => {
+            chip.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const linkObj = project.links[chipIdx];
+                handleLinkClick(linkObj);
+            });
+        });
+        
+        // Update right details panel
+        detailIcon.innerText = project.icon;
+        detailTitle.innerText = project.name;
+        detailDesc.innerText = project.fullDesc;
+        detailTech.innerText = project.tech;
+        
+        detailLinks.innerHTML = "";
+        project.links.forEach(link => {
+            const btn = document.createElement("a");
+            btn.className = "detail-btn";
+            btn.innerHTML = link.text;
+            if (link.customAction && link.url === "#pcBuildTrigger") {
+                btn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    openPcBuildPage();
+                });
+            } else {
+                btn.href = link.url;
+                if (link.isExternal) {
+                    btn.target = "_blank";
+                    btn.rel = "noopener";
+                } else {
+                    btn.target = "_self";
+                }
+            }
+            detailLinks.appendChild(btn);
+        });
+        
+        // Update counter
+        projectCounterSpan.innerText = `Project ${index + 1} / ${totalProjects}`;
+    }
+    
+    // Navigation: circular wheel
+    function prevProject() {
+        currentWheelIndex = (currentWheelIndex - 1 + totalProjects) % totalProjects;
+        updateWheelAndDetails(currentWheelIndex);
+    }
+    
+    function nextProject() {
+        currentWheelIndex = (currentWheelIndex + 1) % totalProjects;
+        updateWheelAndDetails(currentWheelIndex);
+    }
+    
+    // Tab switching logic
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    
+    function activateTab(tabId) {
+        panels.forEach(panel => panel.classList.remove('active-panel'));
+        const activePanel = document.getElementById(tabId);
+        if (activePanel) activePanel.classList.add('active-panel');
+        tabButtons.forEach(btn => {
+            const btnTab = btn.getAttribute('data-tab');
+            if (btnTab === tabId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        if (tabId === 'projects') {
+            updateWheelAndDetails(currentWheelIndex);
+        }
+    }
+    
+    // Event listeners for arrows
+    document.getElementById('upArrowBtn')?.addEventListener('click', prevProject);
+    document.getElementById('downArrowBtn')?.addEventListener('click', nextProject);
+    
+    document.getElementById('exploreProjectsBtn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        activateTab('projects');
+        document.querySelector('.content-panels')?.scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    const backToProjects = document.getElementById('backToProjectsBtn');
+    if (backToProjects) backToProjects.addEventListener('click', () => activateTab('projects'));
+    
+    const requestInfo = document.getElementById('requestBuildInfo');
+    if (requestInfo) requestInfo.addEventListener('click', () => alert("Thank you! Detailed repair logs, BIOS settings, and component compatibility notes available upon request. Contact via email."));
+    
+    // Tab listeners
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            if (tabId) activateTab(tabId);
+        });
+    });
+    
+    // Initial render
+    updateWheelAndDetails(0);
+</script>
+</body>
+</html>
